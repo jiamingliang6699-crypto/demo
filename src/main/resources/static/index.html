@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>貪食蛇</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="game-shell">
+    <section class="hud" aria-label="遊戲資訊">
+        <div>
+            <p class="label">分數</p>
+            <strong id="score">0</strong>
+        </div>
+        <div>
+            <p class="label">最高分</p>
+            <strong id="bestScore">0</strong>
+        </div>
+        <div>
+            <p class="label">速度</p>
+            <div class="speed-control">
+                <strong id="speed">1.0x</strong>
+                <input id="speedInput" type="range" min="0.5" max="3" step="0.1" value="1" aria-label="自定義速度">
+            </div>
+        </div>
+    </section>
+
+    <section class="board-wrap" aria-label="貪食蛇遊戲區">
+        <canvas id="game" width="520" height="520"></canvas>
+        <div id="overlay" class="overlay">
+            <h1>貪食蛇</h1>
+            <p>按空白鍵開始，使用方向鍵或 WASD 操作。</p>
+            <button id="startButton" type="button">開始遊戲</button>
+        </div>
+    </section>
+
+    <section class="actions" aria-label="遊戲操作">
+        <button id="restartButton" type="button">重新開始</button>
+    </section>
+
+    <section class="controls" aria-label="觸控方向鍵">
+        <button class="direction ghost" type="button" aria-hidden="true" tabindex="-1"></button>
+        <button class="direction" type="button" data-dir="up" aria-label="向上">↑</button>
+        <button class="direction ghost" type="button" aria-hidden="true" tabindex="-1"></button>
+        <button class="direction" type="button" data-dir="left" aria-label="向左">←</button>
+        <button class="direction" type="button" data-dir="down" aria-label="向下">↓</button>
+        <button class="direction" type="button" data-dir="right" aria-label="向右">→</button>
+    </section>
+</main>
+<script src="/game.js"></script>
+</body>
+</html>
